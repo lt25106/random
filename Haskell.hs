@@ -1,27 +1,25 @@
-import System.Random (randomRIO)
+import System.Random (randomRIO, randomIO)
+import System.IO (hFlush, stdout)
 
-check :: Int -> Int -> Int -> IO ()
-check ans guess count
-  | guess < ans = do 
-      putStrLn "Too low!"
-      loop ans (count + 1)
-
-  | guess > ans = do 
-      putStrLn "Too high!"
-      loop ans (count + 1)
-
-  | otherwise = do
-    putStrLn $ "Correct! You took " ++ show count ++ " guesses."
-
-loop :: Int -> Int -> IO ()
-loop ans count = do
-  putStrLn "Guess the number from 0 to 100: "
-  guesstring <- getLine
-  let guess = read guesstring :: Int
-  check ans guess count
+askguess :: (Int, Int) -> IO ()
+askguess (ans, count) = do
+  putStr "Guess the number between 1 and 100: "
+  hFlush stdout
+  guess <- getLine
+  let guessi = read guess :: Int
+  if guessi < ans
+    then do
+      putStr "Too low!\n"
+      askguess(ans, count + 1)
+  else if guessi > ans
+    then do
+      putStr "Too high!\n"
+      askguess(ans, count + 1)
+  else
+    putStr ("Correct! You took "++show count++" guesses.") 
 
 main :: IO ()
 main = do
-  ans <- randomRIO (0, 100) :: IO Int
-  loop ans 1
+  ans <- randomRIO (1, 100 :: Int)
   -- print ans
+  askguess (ans, 1)
