@@ -8,8 +8,7 @@ while true do
   elseif Guess > Answer then
     print("Too high!")
   else
-    print("Correct!")
-    print("Guesses taken: " .. Count)
+    print("Correct! Guesses taken: " .. Count)
     break
   end
   Count = Count + 1
