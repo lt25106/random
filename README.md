@@ -74,6 +74,10 @@ groovy Groovy
 ```
 .\Batch.bat
 ```
+# Swift
+```
+swift Swift.swift
+```
 # Perl
 ```
 perl Perl.pl
@@ -94,7 +98,10 @@ lua Lua.lua
 ```
 py Python.py
 ```
-
+# Ruby
+```
+ruby Ruby.ruby
+```
 # Scratch
 ```
 Open Scratch.sb3 in the Scratch editor.
