@@ -49,6 +49,10 @@ dart run Dart.dart
 g++ C++.cpp
 .\a
 ```
+# OCaml
+```
+ocaml OCaml.ml
+```
 # C#
 ```
 dotnet run C#.cs
