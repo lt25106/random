@@ -1,9 +1,8 @@
 import "dart:math";
 import "dart:io";
-
 final random = Random();
 final ans = random.nextInt(101);
-var attempts = 1;
+var count = 1;
 void main() {
   while (true) {
     stdout.write("Guess the number between 0 and 100: ");
@@ -13,9 +12,9 @@ void main() {
     else if (guess > ans)
       stdout.writeln("Too high");
     else {
-      stdout.writeln("Correct!\nGuesses taken: $attempts");
+      stdout.writeln("Correct! Guesses taken: $count");
       break;
     }
-    attempts++;
+    count++;
   }
 }
