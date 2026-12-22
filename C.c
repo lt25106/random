@@ -1,16 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
 int main() {
-  srand(time(NULL));  
-  
+  srand(time(nullptr));  
   int answer = rand() % 101;
-  int guess;
-  int counter = 1;
-
+  int count = 1;
   while (1) {
     printf("Guess the number between 0 and 100 inclusive: ");
+    int guess;
     scanf("%d", &guess);
     if (guess < answer) {
       puts("Too low");
@@ -18,11 +15,10 @@ int main() {
       puts("Too high");
     } else {
       puts("Correct!");
-      printf("Guesses taken: %d\n", counter);
+      printf("Guesses taken: %d\n", count);
       break;
     }
-    counter++;
+    count++;
   }
-
   return 0;
 }
