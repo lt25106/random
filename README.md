@@ -44,6 +44,10 @@ gcc C.c
 ```
 dart run Dart.dart
 ```
+# Lean
+```
+lean --run Lean.lean
+```
 # C++
 ```
 g++ C++.cpp
