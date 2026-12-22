@@ -1,5 +1,3 @@
-import Lean
-
 def main : IO Unit := do
   let answer ← IO.rand 0 100
   let stdin ← IO.getStdin
