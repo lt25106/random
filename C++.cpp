@@ -4,20 +4,19 @@ using namespace std;
 int main() {
   srand(time(0));
   int answer = rand() % 101;
-  int guess;
-  int counter = 1;
+  int count = 1;
   while (true) {
     cout << "Guess the number between 0 and 100: ";
+    int guess; 
     cin >> guess;
     if (guess < answer)
       cout << "Too low\n";
     else if (guess > answer)
       cout << "Too high\n";
     else {
-      cout << "Correct!\nGuesses taken: " << counter;
+      cout << "Correct! Guesses taken: " << count;
       break;
     }
-    counter++;
+    count++;
   }
 }
-
