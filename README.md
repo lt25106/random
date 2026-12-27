@@ -1,3 +1,8 @@
+# LLVM IR
+```
+clang "LLVM IR.ll" --target=x86_64-w64-windows-gnu
+./a
+```
 # Assembly
 ```
 gcc Assembly.s
@@ -33,12 +38,12 @@ node JavaScript.js
 # Fortran
 ```
 gfortran -ffree-form -static Fortran.f08
-.\a
+./a
 ```
 # C
 ```
 gcc C.c
-.\a
+./a
 ```
 # Dart
 ```
@@ -51,7 +56,7 @@ lean --run Lean.lean
 # C++
 ```
 g++ C++.cpp
-.\a
+./a
 ```
 # OCaml
 ```
@@ -64,7 +69,7 @@ dotnet run C#.cs
 # D
 ```
 dmd D.d
-.\D
+./D
 ```
 # Powershell
 ```
@@ -80,7 +85,7 @@ groovy Groovy
 ```
 # Batchfile
 ```
-.\Batch.bat
+./Batch.bat
 ```
 # Swift
 ```
@@ -100,7 +105,7 @@ lua Lua.lua
 ```
 # Bash
 ```
-.\Bash.sh
+./Bash.sh
 ```
 # Python
 ```
