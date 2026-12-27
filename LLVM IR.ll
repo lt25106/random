@@ -1,6 +1,6 @@
 declare i32 @printf(ptr, ...)
 declare i32 @scanf(ptr, ...)
-declare i32 @time(i64*)
+declare i64 @time(ptr)
 declare i32 @rand()
 declare void @srand(i32)
 
@@ -13,7 +13,7 @@ declare void @srand(i32)
 define i32 @main() {
 entry:
     ; seed random
-    %time = call i64 @time(i64* null)
+    %time = call i64 @time(ptr null)
     %seed = trunc i64 %time to i32
     call void @srand(i32 %seed)
 
@@ -24,10 +24,11 @@ entry:
 
     %att_ptr = alloca i32
     store i32 1, ptr %att_ptr
+    
+    %guess_ptr = alloca i32
     br label %loop_start
 
 loop_start:
-    %guess_ptr = alloca i32
     call i32 (ptr, ...) @printf(ptr @prompt)
     call i32 (ptr, ...) @scanf(ptr @input, ptr %guess_ptr)
     %guess = load i32, ptr %guess_ptr
