@@ -87,6 +87,10 @@ groovy Groovy
 ```
 ./Batch.bat
 ```
+# Nim
+```
+nim c -r Nim.nim
+```
 # Swift
 ```
 swift Swift.swift
