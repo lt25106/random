@@ -2,6 +2,8 @@
 
 Pick a language, guess a number in the range shown, and use the high or low hints to narrow it down. For a quick start, run `python Python.py` or try [Brainfuck](#five-esoteric-languages) with Python 3.
 
+The [top 50](#top-50) are ranked. [Places 51–100](#places-51100) are alphabetical. [Five esoteric languages](#five-esoteric-languages) and [more languages](#more-languages) follow.
+
 ## Top 50
 
 The order follows the [December 2026 TIOBE Index](https://www.tiobe.com/tiobe-index/). The index changes monthly. Each language links to its source. Run commands from the repository root with the corresponding tools installed.
@@ -60,6 +62,89 @@ The order follows the [December 2026 TIOBE Index](https://www.tiobe.com/tiobe-in
 | 50 | [SystemVerilog](SystemVerilog.sv) | [Icarus Verilog](#systemverilog) |
 
 Use Node.js 24+ for TypeScript and JavaScript, .NET 10+ for C# and a Windows Developer Command Prompt for Visual Basic. Assembly targets Windows x64 with MinGW. Objective-C uses GNU Objective-C on Linux with glibc 2.36+. Run the MATLAB and FoxPro commands in their respective consoles.
+
+## Places 51–100
+
+TIOBE publishes this group alphabetically because the ratings are close. **Played** means a round reached the correct answer with a guess count. **Kernel only** means the compiled OpenCL code ran with a test harness. **Untested** entries need verification in the target environment.
+
+| Language | How to play | Verification |
+| --- | --- | --- |
+| [ActionScript](GuessingGame.as) | Compile the AS3 document class with `mxmlc GuessingGame.as` and open the SWF in a compatible player. Click the field and press Enter. | Untested |
+| [Apex](GuessingGame.cls) | In a Salesforce developer org create the class and its [Visualforce page](GuessingGame.page). Preview the page. | Untested |
+| [AppleScript](AppleScript.applescript) | `osascript AppleScript.applescript` on macOS | Untested |
+| [Bash](Bash.sh) | `bash Bash.sh` | Played |
+| [BBC BASIC](BBCBasic.bas) | Paste into BBC BASIC and enter `RUN`. | Untested |
+| [BlitzMax](BlitzMax.bmx) | `bmk makeapp -t console BlitzMax.bmx` and run the executable. | Untested |
+| [Bourne shell](Bourne.sh) | `sh Bourne.sh` with awk available | Played |
+| [C shell](CShell.csh) | `tcsh -f CShell.csh` with awk available | Played |
+| [C++/CLI](CppCli.cpp) | `cl /clr /EHsc CppCli.cpp` in a Visual Studio developer prompt with C++/CLI support, then run `CppCli.exe`. | Untested |
+| [Caml](CamlLight.ml) | Compile with Caml Light using `camlc -o camlgame CamlLight.ml`, then run `node seeded.mjs ./camlgame` to supply the seed. | Untested |
+| [Cangjie](Cangjie.cj) | `cjc Cangjie.cj -o game && ./game` | Untested |
+| [Ch](Ch.ch) | `ch Ch.ch` in the SoftIntegration Ch interpreter | Untested |
+| [CLIPS](CLIPS.clp) | `clips -f2 CLIPS.clp` | Played |
+| [Clojure](Clojure.clj) | `clojure -M Clojure.clj` with Clojure 1.11+ | Played |
+| [Common Lisp](CommonLisp.lisp) | In a Common Lisp REPL use `(load "CommonLisp.lisp")`, then `(guess 50)`. Use `(restart-game)` to replay. | Played |
+| [cT](Guess.ct) | Open in the legacy cT editor and run the unit named `guessgame`. | Untested |
+| [Elixir](Elixir.exs) | `elixir Elixir.exs` | Played |
+| [Erlang](Erlang.escript) | `escript Erlang.escript` | Played |
+| [F#](FSharp.fsx) | `dotnet fsi FSharp.fsx` | Played |
+| [FreeBASIC](FreeBASIC.bas) | `fbc FreeBASIC.bas && ./FreeBASIC` | Untested |
+| [GML](GameMaker.gml) | Paste into a GameMaker object's Create event. Add an instance to the starting room and run the desktop game. | Untested |
+| [Groovy](Groovy.groovy) | `groovy Groovy.groovy` | Played |
+| [Hack](Hack.hack) | `hhvm Hack.hack` | Untested |
+| [Inform](Inform.ni) | Paste into an Inform 7 project and click Go. Type `guess 50` to take a turn. | Played |
+| [Io](Io.io) | `io Io.io` with the Random addon | Untested |
+| [JavaFX Script](JavaFXScript.fx) | Use the legacy JavaFX 1.3 SDK with `javafxc JavaFXScript.fx` then `javafx JavaFXScript`. | Untested |
+| [JScript](JScript.js) | `cscript //nologo JScript.js` on Windows | Played |
+| [JScript.NET](JScriptNet.js) | `jsc JScriptNet.js && JScriptNet.exe` in a .NET Framework command prompt | Played |
+| [Logo](Logo.lgo) | Load the file in Berkeley Logo with `load "Logo.lgo`. | Untested |
+| [Modula-2](Guess.mod) | `gm2 -flibs=pim,log,iso,cor Guess.mod -o game && ./game` with GNU Modula-2 13 | Played |
+| [MQL5](Guess.mq5) | Compile in MetaEditor as an Expert Advisor and attach to a demo chart. Type in the edit box and press Enter. The game has no order functions. | Untested |
+| [OpenCL](OpenCL.cl) | Run `python opencl_game.py` with NumPy, PyOpenCL and an OpenCL runtime. The [host](opencl_game.py) handles terminal I/O. | Kernel only |
+| [OpenEdge ABL](OpenEdge.p) | In an OpenEdge ABL procedure editor run `RUN OpenEdge.p.` | Untested |
+| [PL/I](PLI.pli) | Compile with IBM Enterprise PL/I using free source format. Supply a list of integer guesses on SYSIN. | Untested |
+| [PowerShell](PowerShell.ps1) | `pwsh -File PowerShell.ps1` | Played |
+| [Programming Without Coding Technology](PWCT.ring) | Import the Ring source in [PWCT 2](https://github.com/PWCT/PWCT2), generate the steps tree and run the project. | Untested |
+| [Q](Q.q) | Run `q Q.q` and enter `guess 50` at the q prompt. Reload to restart. | Untested |
+| [RPG](RPG.sqlrpgle) | Compile as SQLRPGLE with `CRTSQLRPGI` on IBM i and call the program interactively. | Untested |
+| [S](S.s) | Run `source("S.s")` in an interactive S-PLUS console. | Untested |
+| [Simulink](Simulink.m) | [Wire the MATLAB Function block](#simulink). | Untested |
+| [Structured Text](Guess.st) | [Run the IEC 61131-3 program](#structured-text) in a simulator. | Untested |
+| [Tcl](Tcl.tcl) | `tclsh Tcl.tcl` | Played |
+| [thinBasic](thinBasic.tbasic) | Run the script in thinAir with the Console module installed. | Untested |
+| [VHDL](VHDL.vhd) | [Run a GHDL simulation](#vhdl). | Played |
+| [WebAssembly](WebAssembly.wat) | `wat2wasm WebAssembly.wat -o game.wasm && wasmtime game.wasm` using WABT and a WASI runtime | Played |
+| [X++](GuessGame.xpp) | Add the runnable class in Dynamics 365 Finance and Operations and start `GuessGame` in a development environment. | Untested |
+| [xBase](xBase.prg) | `hbmk2 xBase.prg && ./xBase` with Harbour | Untested |
+| [XQuery](XQuery.xq) | [Replay guesses with Saxon](#xquery). | Played |
+| [Z shell](ZShell.zsh) | `zsh -f ZShell.zsh` | Played |
+| [Zig](Zig.zig) | `zig run Zig.zig` with Zig 0.13 on Linux | Played |
+
+### Simulink
+
+Paste [Simulink.m](Simulink.m) into a MATLAB Function block in a discrete model. Connect tunable Constant blocks for `guess` and `submit` and a Uniform Random Number block for `randomValue` with minimum 0, maximum 1, and a different seed for each game. Use a sample time of 0.1 seconds, stop time `inf`, and simulation pacing at 1×. Connect Display blocks to the three outputs. Set `guess`, switch `submit` from 0 to 1 and back, and read `hint` (−1 low, 1 high), `attempts` and `won`.
+
+### Structured Text
+
+Import [Guess.st](Guess.st) as a cyclic program in an IEC 61131-3 simulator. Pulsing `Start` samples the cycling counter for a new answer. Set `Guess` and pulse `Submit` for each turn. Watch `Attempts`, `Hint` (−1 low, 1 high) and `Won`.
+
+### VHDL
+
+Run the simulation with GHDL. Use a different positive seed to play another round. The example uses the current Unix time in a POSIX shell.
+
+```sh
+ghdl -a --std=08 VHDL.vhd
+ghdl -e --std=08 game
+ghdl -r --std=08 game -gseed=$(date +%s)
+```
+
+### XQuery
+
+Run Saxon-HE 10.9 with the following arguments. Append your next number to the guesses and rerun with the same seed. Change the seed to start another round.
+
+```sh
+java -cp saxon-he-10.9.jar net.sf.saxon.Query -q:XQuery.xq seed=abc "guesses=50 75"
+```
 
 ## Five esoteric languages
 
@@ -156,12 +241,6 @@ vvp game +seed=$(date +%s)
 | Language | Command |
 | --- | --- |
 | AWK | `awk -f AWK.awk` |
-| Bash | `bash Bash.sh` |
-| Groovy | `groovy Groovy.groovy` |
 | Lean | `lean --run Lean.lean` |
 | LLVM IR | `clang "LLVM IR.ll" --target=x86_64-w64-windows-gnu -o game.exe && ./game.exe` |
 | Nim | `nim c -r Nim.nim` |
-| PowerShell | `powershell.exe -File PowerShell.ps1` |
-| Tcl | `tclsh Tcl.tcl` |
-| WebAssembly | Work in progress in `WebAssembly.wat` |
-| Zig | `zig run Zig.zig` |

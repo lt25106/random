@@ -1,2 +1,6 @@
 * text=auto
 *.ws -text -diff
+*.sh text eol=lf
+*.csh text eol=lf
+*.zsh text eol=lf
+*.escript text eol=lf

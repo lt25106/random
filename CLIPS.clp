@@ -1,0 +1,18 @@
+(deffunction play ()
+  (seed (integer (* 1000000 (time))))
+  (bind ?answer (random 0 100))
+  (bind ?attempts 0)
+  (while TRUE do
+    (printout t "Guess a number between 0 and 100: ")
+    (bind ?guess (read))
+    (if (eq ?guess EOF) then (return))
+    (if (and (integerp ?guess) (>= ?guess 0) (<= ?guess 100)) then
+      (bind ?attempts (+ ?attempts 1))
+      (if (= ?guess ?answer)
+        then (printout t "Correct! Guesses taken: " ?attempts crlf)
+             (return)
+        else (if (< ?guess ?answer)
+               then (printout t "Too low!" crlf)
+               else (printout t "Too high!" crlf))))))
+(play)
+(exit)

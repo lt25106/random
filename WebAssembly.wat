@@ -1,31 +1,63 @@
-;; WORK IN PROGRESS
-
 (module
-  (import "wasi_snapshot_preview1" "fd_write"
-    (func $fd_write (param i32 i32 i32 i32) (result i32))
-  )
+  (import "wasi_snapshot_preview1" "fd_read" (func $read (param i32 i32 i32 i32) (result i32)))
+  (import "wasi_snapshot_preview1" "fd_write" (func $write (param i32 i32 i32 i32) (result i32)))
+  (import "wasi_snapshot_preview1" "random_get" (func $random (param i32 i32) (result i32)))
+  (memory (export "memory") 1)
+  ;; Offsets 0..7 hold one iovec, 8 holds the byte count and 12 holds input.
+  (data (i32.const 32) "Guess 0 to 100: ")
+  (data (i32.const 64) "Too low!\0a")
+  (data (i32.const 80) "Too high!\0a")
+  (data (i32.const 96) "Correct! Guesses taken: ")
+  (data (i32.const 150) "\0a")
 
-  (import "wasi_snapshot_preview1" "random_get"
-    (func $random_get (param i32 i32) (result i32))
-  )
+  (func $print (param $ptr i32) (param $size i32)
+    (i32.store (i32.const 0) (local.get $ptr))
+    (i32.store (i32.const 4) (local.get $size))
+    (drop (call $write (i32.const 1) (i32.const 0) (i32.const 1) (i32.const 8))))
 
-  ;; (func $print (param ) )
+  (func $count (param $n i32) (local $p i32)
+    (local.set $p (i32.const 150))
+    (loop $digits
+      (local.set $p (i32.sub (local.get $p) (i32.const 1)))
+      (i32.store8 (local.get $p) (i32.add (i32.const 48) (i32.rem_u (local.get $n) (i32.const 10))))
+      (local.set $n (i32.div_u (local.get $n) (i32.const 10)))
+      (br_if $digits (local.get $n)))
+    (call $print (local.get $p) (i32.sub (i32.const 151) (local.get $p))))
 
-  (memory 1)
-  (export "memory" (memory 0))
-
-  (data (i32.const 0) "Guess the number from 0 to 100:")
-
-  (func $_start (export "_start")
-    ;; iovec at 100
-    (i32.store (i32.const 100) (i32.const 0))    ;; ptr
-    (i32.store (i32.const 104) (i32.const 31))   ;; len
-
-    (call $fd_write
-      (i32.const 1)    ;; stdout
-      (i32.const 100)  ;; iov ptr
-      (i32.const 1)    ;; iov count
-      (i32.const 200)) ;; nwritten
-    drop
-  )
-)
+  (func (export "_start")
+    (local $answer i32) (local $guess i32) (local $attempts i32)
+    (local $ch i32) (local $digits i32)
+    (if (call $random (i32.const 12) (i32.const 4)) (then return))
+    (local.set $answer (i32.rem_u (i32.load (i32.const 12)) (i32.const 101)))
+    (loop $play
+      (call $print (i32.const 32) (i32.const 16))
+      (local.set $guess (i32.const 0))
+      (local.set $digits (i32.const 0))
+      (i32.store (i32.const 0) (i32.const 12))
+      (i32.store (i32.const 4) (i32.const 1))
+      (block $line
+        (loop $next
+          (if (call $read (i32.const 0) (i32.const 0) (i32.const 1) (i32.const 8)) (then return))
+          (if (i32.eqz (i32.load (i32.const 8))) (then return))
+          (local.set $ch (i32.load8_u (i32.const 12)))
+          (br_if $line (i32.eq (local.get $ch) (i32.const 10)))
+          (br_if $next (i32.eq (local.get $ch) (i32.const 13)))
+          (local.set $ch (i32.sub (local.get $ch) (i32.const 48)))
+          (local.set $digits (i32.add (local.get $digits) (i32.const 1)))
+          (if (i32.gt_u (local.get $ch) (i32.const 9))
+            (then (local.set $digits (i32.const 4))))
+          (local.set $guess (i32.add (i32.mul (local.get $guess) (i32.const 10)) (local.get $ch)))
+          (br $next)))
+      (br_if $play (i32.eqz (local.get $digits)))
+      (br_if $play (i32.gt_u (local.get $digits) (i32.const 3)))
+      (br_if $play (i32.gt_u (local.get $guess) (i32.const 100)))
+      (local.set $attempts (i32.add (local.get $attempts) (i32.const 1)))
+      (if (i32.eq (local.get $guess) (local.get $answer))
+        (then
+          (call $print (i32.const 96) (i32.const 24))
+          (call $count (local.get $attempts))
+          return))
+      (if (i32.lt_u (local.get $guess) (local.get $answer))
+        (then (call $print (i32.const 64) (i32.const 9)))
+        (else (call $print (i32.const 80) (i32.const 10))))
+      (br $play))))

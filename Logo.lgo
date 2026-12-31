@@ -1,0 +1,17 @@
+to guessgame
+  rerandom
+  localmake "answer random 101
+  localmake "attempts 0
+  forever [
+    type [Guess a number between 0 and 100: ]
+    localmake "guess readword
+    if numberp :guess [
+      if and (:guess >= 0) (:guess <= 100) [
+        make "attempts :attempts + 1
+        if :guess = :answer [print (sentence [Correct! Guesses taken:] :attempts) stop]
+        ifelse :guess < :answer [print [Too low!]] [print [Too high!]]
+      ]
+    ]
+  ]
+end
+guessgame

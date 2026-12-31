@@ -1,0 +1,35 @@
+**free
+ctl-opt dftactgrp(*no);
+dcl-s answer int(10);
+dcl-s guess int(10);
+dcl-s attempts int(10) inz(0);
+dcl-s entry char(10);
+dcl-s message char(52);
+
+exec sql values int(rand() * 101) into :answer;
+dow *on;
+  clear entry;
+  dsply 'Guess a number between 0 and 100' ' ' entry;
+  if entry = *blanks;
+    leave;
+  endif;
+  monitor;
+    guess = %int(entry);
+  on-error;
+    iter;
+  endmon;
+  if guess < 0 or guess > 100;
+    iter;
+  endif;
+  attempts += 1;
+  if guess = answer;
+    message = 'Correct! Guesses taken: ' + %char(attempts);
+    dsply message;
+    leave;
+  elseif guess < answer;
+    dsply 'Too low!';
+  else;
+    dsply 'Too high!';
+  endif;
+enddo;
+*inlr = *on;
