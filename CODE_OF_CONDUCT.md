@@ -1,0 +1,1 @@
+[@ahigherdesire](https://github.com/ahigherdesire) is not allowed to swear in PR descriptions or conversations. Violating this rule will result in immediate bans, subject to the maintainers final decision.
