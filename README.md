@@ -107,3 +107,17 @@ Open Scratch.sb3 in the Scratch editor.
 winget install -e --id MITMediaLab.Scratch.3
 File > Load from your Computer > Scratch.sb3
 ```
+
+# TypeScript
+With Node.js 24 or later, run
+```
+node TypeScript.ts
+```
+# Tcl
+```
+tclsh Tcl.tcl
+```
+# AWK
+```
+awk -f AWK.awk
+```
