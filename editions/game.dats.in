@@ -1,0 +1,10 @@
+#include "share/atspre_staload.hats"
+
+implement main0 () = let
+  val guess: int = @G@
+  val target: int = @A@
+in
+  if guess = target then println!("Correct! Guesses taken: @N@")
+  else if guess < target then println!("Too low!")
+  else println!("Too high!")
+end

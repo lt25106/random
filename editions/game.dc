@@ -1,0 +1,7 @@
+?sa
+0sc
+[[Too low!]p]sl
+[[Too high!]p]sh
+[[Correct! Guesses taken:]p lc p q]sw
+[[Guess 0 to 100:]p ?sn lc 1 + sc la ln <l la ln >h la ln =w lg x]sg
+lg x

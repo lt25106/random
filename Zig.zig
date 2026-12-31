@@ -7,7 +7,7 @@ pub fn main() !void {
     ans %= 101;
     var count: u8 = 1;
     while (true) {
-        try stdout.print("Guess the number from 1 to 100: ", .{});
+        try stdout.print("Guess the number from 0 to 100: ", .{});
         var guess: [4]u8 = undefined;
         const slice = try stdin.readUntilDelimiter(&guess, '\n');
         const trimmed = std.mem.trim(u8, slice, " \r\n");

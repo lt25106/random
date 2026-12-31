@@ -1,0 +1,5 @@
+answer: @A@
+guess: @G@
+if guess < answer [print "Too low!"]
+if guess > answer [print "Too high!"]
+if guess = answer [print "Correct! Guesses taken: @N@"]

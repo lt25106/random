@@ -1,0 +1,8 @@
+function Hint(n: nat, target: nat): string {
+  if n < target then "Too low!"
+  else if n > target then "Too high!"
+  else "Correct! Guesses taken: @N@"
+}
+method Main() {
+  print Hint(@G@, @A@), "\n";
+}

@@ -1,0 +1,16 @@
+:- module game.
+:- interface.
+:- import_module io.
+:- pred main(io::di, io::uo) is det.
+
+:- implementation.
+:- import_module int.
+main(!IO) :-
+    Guess = @G@, Answer = @A@,
+    ( if Guess = Answer then
+        io.write_string("Correct! Guesses taken: @N@\n", !IO)
+    else if Guess < Answer then
+        io.write_string("Too low!\n", !IO)
+    else
+        io.write_string("Too high!\n", !IO)
+    ).

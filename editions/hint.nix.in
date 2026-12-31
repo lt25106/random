@@ -1,0 +1,6 @@
+let
+  guess = @G@;
+  answer = @A@;
+in if guess == answer then "Correct! Guesses taken: @N@"
+   else if guess < answer then "Too low!"
+   else "Too high!"

@@ -1,0 +1,3 @@
+guess = @G@
+answer = @A@
+hint = if (guess < answer) "Too low!" else if (guess > answer) "Too high!" else "Correct! Guesses taken: @N@"

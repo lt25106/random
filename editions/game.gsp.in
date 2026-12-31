@@ -1,0 +1,7 @@
+var target = @A@
+var guess = @G@
+if (guess == target) {
+  print("Correct! Guesses taken: @N@")
+} else {
+  print(guess < target ? "Too low!" : "Too high!")
+}

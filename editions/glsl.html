@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the number · GLSL</title>
+<style>
+body {max-width:28rem;margin:12vh auto;padding:1rem;background:#122826;color:#f6f4ee;font:1.2rem system-ui}
+button,input {font:inherit;padding:.6em;border-radius:.4em;border:0}
+button {background:#bdf5c6;color:#122826}
+output {display:block;margin-top:1em}
+</style>
+<h1>Guess the number</h1>
+<form>
+  <p><label for="n">Enter a whole number from 0 to 100.</label></p>
+  <input id="n" type="number" min="0" max="100" required autofocus>
+  <button>Guess</button>
+  <output aria-live="polite"></output>
+</form>
+<script id="compare" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform int answer;
+uniform int guess;
+out vec4 hint;
+void main() {
+    if (guess < answer) hint = vec4(1, 0, 0, 1);
+    else if (guess > answer) hint = vec4(0, 1, 0, 1);
+    else hint = vec4(0, 0, 1, 1);
+}
+</script>
+<script>
+const form = document.querySelector('form')
+const statusLine = form.querySelector('output')
+const input = form.querySelector('input')
+const canvas = document.createElement('canvas')
+canvas.width = canvas.height = 1
+const gl = canvas.getContext('webgl2', {antialias:false})
+if (!gl) {
+  statusLine.value = 'This game needs WebGL 2.'
+  throw Error(statusLine.value)
+}
+const program = gl.createProgram()
+function attach(type, source) {
+  const shader = gl.createShader(type)
+  gl.shaderSource(shader, source)
+  gl.compileShader(shader)
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+  gl.attachShader(program, shader)
+}
+attach(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ gl_Position=vec4(0,0,0,1); gl_PointSize=1.0; }')
+attach(gl.FRAGMENT_SHADER, document.querySelector('#compare').textContent)
+gl.linkProgram(program)
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+gl.useProgram(program)
+gl.uniform1i(gl.getUniformLocation(program, 'answer'), Math.floor(Math.random()*101))
+const guess = gl.getUniformLocation(program, 'guess')
+const pixel = new Uint8Array(4)
+let tries = 0
+form.onsubmit = event => {
+  event.preventDefault()
+  gl.uniform1i(guess, input.valueAsNumber)
+  gl.drawArrays(gl.POINTS, 0, 1)
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
+  tries++
+  if (pixel[2]) {
+    statusLine.value = 'Correct! Guesses taken: ' + tries
+    form.querySelector('button').disabled = input.disabled = true
+  } else {
+    statusLine.value = pixel[0] ? 'Too low!' : 'Too high!'
+    input.select()
+  }
+}
+</script>
+</html>

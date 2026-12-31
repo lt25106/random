@@ -1,0 +1,9 @@
+<apex:page controller="GuessingGame">
+    <apex:form>
+        <apex:pageMessages />
+        <apex:outputLabel value="Guess a number between 0 and 100" for="number" />
+        <apex:inputText id="number" value="{!entry}" />
+        <apex:commandButton action="{!submit}" value="Guess" disabled="{!won}" />
+        <p><apex:outputText value="{!hint}" /></p>
+    </apex:form>
+</apex:page>

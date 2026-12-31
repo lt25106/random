@@ -1,0 +1,4 @@
+def main : i32 =
+  let answer = @A@
+  let guess = @G@
+  in if guess == answer then 0 else if guess < answer then -1 else 1

@@ -1,0 +1,8 @@
+let answer = @A@
+let n = @G@
+if n == answer
+    console.log "Correct! Guesses taken: @N@"
+elif n < answer
+    console.log "Too low!"
+else
+    console.log "Too high!"

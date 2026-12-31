@@ -1,0 +1,6 @@
+{% set n = @G@ %}
+{% set target = @A@ %}
+{% if n == target %}Correct! Guesses taken: @N@
+{% elseif n > target %}Too high!
+{% else %}Too low!
+{% endif %}

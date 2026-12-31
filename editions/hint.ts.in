@@ -1,0 +1,6 @@
+export function hint(): i32 {
+  const answer: i32 = @A@
+  const guess: i32 = @G@
+  if (guess == answer) return 0
+  return guess < answer ? -1 : 1
+}

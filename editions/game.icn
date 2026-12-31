@@ -1,0 +1,18 @@
+procedure main()
+    local answer, count, guess
+    &random := integer(map(&clock, ":", "0"))
+    answer := ?101 - 1
+    count := 0
+    repeat {
+        writes("Guess 0 to 100: ")
+        guess := integer(read()) | break
+        if 0 <= guess <= 100 then {
+            count +:= 1
+            if guess = answer then {
+                write("Correct! Guesses taken: ", count)
+                break
+            }
+            write(if guess < answer then "Too low!" else "Too high!")
+        }
+    }
+end

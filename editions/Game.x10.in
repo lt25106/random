@@ -1,0 +1,8 @@
+public class Game {
+    public static def main(args:Rail[String]) {
+        val answer = @A@;
+        val guess = @G@;
+        if (guess == answer) Console.OUT.println("Correct! Guesses taken: @N@");
+        else Console.OUT.println(guess < answer ? "Too low!" : "Too high!");
+    }
+}

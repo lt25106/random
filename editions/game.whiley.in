@@ -1,0 +1,11 @@
+import std::io
+
+public export method main():
+    int n = @G@
+    int target = @A@
+    if n == target:
+        io::println("Correct! Guesses taken: @N@")
+    else if n < target:
+        io::println("Too low!")
+    else:
+        io::println("Too high!")

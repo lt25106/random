@@ -1,0 +1,12 @@
+module guessing_game;
+  parameter answer = @A@;
+  parameter guess = @G@;
+  initial begin
+    if (guess == answer)
+      $display("Correct! Guesses taken: @N@");
+    else if (guess < answer)
+      $display("Too low!");
+    else
+      $display("Too high!");
+  end
+endmodule

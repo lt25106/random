@@ -1,0 +1,8 @@
+class Guess {
+  static Void main() {
+    guess := @G@
+    target := @A@
+    if (guess == target) echo("Correct! Guesses taken: @N@")
+    else echo(guess < target ? "Too low!" : "Too high!")
+  }
+}

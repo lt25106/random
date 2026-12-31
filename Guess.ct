@@ -1,0 +1,20 @@
+unit	guessgame
+i: target
+f: guess
+randu	target,101
+calc	target := target - 1
+at	50,50
+write	Guess a number between 0 and 100.
+arrow	50,100
+compute	guess
+no	not(zreturn)
+.	write	Enter a number.
+no	guess < target
+.	write	Too low!
+no	guess > target
+.	write	Too high!
+ok
+endarrow
+at	50,160
+write	Correct! Guesses taken:
+show	zntries

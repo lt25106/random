@@ -1,0 +1,8 @@
+def hint(n, answer):
+    if n < answer:
+        return "Too low!"
+    if n > answer:
+        return "Too high!"
+    return "Correct! Guesses taken: @N@"
+
+print(hint(@G@, @A@))

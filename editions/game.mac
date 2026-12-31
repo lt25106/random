@@ -1,0 +1,11 @@
+set_random_state(make_random_state(true))$
+block([answer:random(101), attempts:0, n],
+  while true do (
+    n:read("Guess 0 to 100:"),
+    if integerp(n) and n >= 0 and n <= 100 then (
+      attempts:attempts + 1,
+      if n=answer then (print("Correct! Guesses taken:", attempts),return(done))
+      else if n<answer then print("Too low!") else print("Too high!")
+    )
+  )
+)$

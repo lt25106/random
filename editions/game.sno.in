@@ -1,0 +1,6 @@
+ANSWER = @A@
+        GUESS = @G@
+        OUTPUT = LT(GUESS,ANSWER) 'Too low!' :S(END)
+        OUTPUT = GT(GUESS,ANSWER) 'Too high!' :S(END)
+        OUTPUT = 'Correct! Guesses taken: @N@'
+END

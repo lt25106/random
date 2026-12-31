@@ -1,0 +1,9 @@
+{% set answer = @A@ %}
+{% set guess = @G@ %}
+{% if guess == answer %}
+  Correct! Guesses taken: @N@
+{% elif guess < answer %}
+  Too low!
+{% else %}
+  Too high!
+{% endif %}

@@ -1,0 +1,9 @@
+hint(guess, answer)
+  if guess < answer
+    return "Too low!"
+  if guess > answer
+    return "Too high!"
+  return "Correct! Guesses taken: @N@"
+
+.result::after
+  content hint(@G@, @A@)

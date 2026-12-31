@@ -1,0 +1,5 @@
+guess: @G@
+answer: @A@
+if guess < answer {hint: "Too low!"}
+if guess > answer {hint: "Too high!"}
+if guess == answer {hint: "Correct! Guesses taken: @N@"}

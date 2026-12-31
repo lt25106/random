@@ -1,0 +1,4 @@
+answer ← @A@
+guess ← @G@
+hints ← ⟨"Too low!", "Correct!", "Too high!"⟩
+•Out (1 + × guess - answer) ⊑ hints

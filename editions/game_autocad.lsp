@@ -1,0 +1,7 @@
+(defun c:guess (/ answer count n)
+  (setq answer (rem (getvar "MILLISECS") 101) count 0)
+  (while (and (setq n (getint "\nGuess 0 to 100: ")) (/= n answer))
+    (setq count (1+ count))
+    (princ (if (< n answer) "\nToo low!" "\nToo high!")))
+  (if n (princ (strcat "\nCorrect! Guesses taken: " (itoa (1+ count)))))
+  (princ))

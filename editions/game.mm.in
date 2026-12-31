@@ -1,0 +1,17 @@
+#import <Foundation/Foundation.h>
+#include <iostream>
+#include <string>
+
+int main() {
+    @autoreleasepool {
+        NSNumber *answer = @(@A@);
+        NSNumber *guess = @(@G@);
+        std::string hint;
+        switch ([guess compare:answer]) {
+            case NSOrderedAscending:  hint = "Too low!"; break;
+            case NSOrderedDescending: hint = "Too high!"; break;
+            default: hint = "Correct! Guesses taken: @N@";
+        }
+        std::cout << hint << std::endl;
+    }
+}

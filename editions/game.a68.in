@@ -1,0 +1,10 @@
+BEGIN
+  INT target = @A@, guess = @G@;
+  IF guess = target THEN
+    print(("Correct! Guesses taken: @N@", newline))
+  ELIF guess < target THEN
+    print(("Too low!", newline))
+  ELSE
+    print(("Too high!", newline))
+  FI
+END

@@ -1,0 +1,14 @@
+#include <cstdio>
+#include <cuda_runtime.h>
+
+__global__ void check(int n, int answer, int *hint) {
+    *hint = (n > answer) - (n < answer);
+}
+int main() {
+    int *hint;
+    if (cudaMallocManaged(&hint, sizeof(int)) != cudaSuccess) return 1;
+    check<<<1,1>>>(@G@, @A@, hint);
+    if (cudaDeviceSynchronize() != cudaSuccess) return 1;
+    puts(*hint == 0 ? "Correct! Guesses taken: @N@" : *hint < 0 ? "Too low!" : "Too high!");
+    cudaFree(hint);
+}

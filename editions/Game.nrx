@@ -1,0 +1,18 @@
+options replace format nostrict
+rng = java.util.Random()
+answer = rng.nextInt(101)
+tries = 0
+loop forever
+  say 'Guess 0 to 100:'
+  n = ask
+  if n = '' then leave
+  if n.datatype('W') = 0 then iterate
+  if n < 0 | n > 100 then iterate
+  tries = tries + 1
+  if n = answer then do
+    say 'Correct! Guesses taken:' tries
+    leave
+  end
+  if n < answer then say 'Too low!'
+  else say 'Too high!'
+end

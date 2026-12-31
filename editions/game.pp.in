@@ -1,0 +1,9 @@
+$guess = @G@
+$answer = @A@
+if $guess < $answer {
+  notice('Too low!')
+} elsif $guess > $answer {
+  notice('Too high!')
+} else {
+  notice('Correct! Guesses taken: @N@')
+}

@@ -1,0 +1,25 @@
+Uses "Console"
+
+Dim answer As Long
+Dim guess As Long
+Dim attempts As Long
+Dim entry As String
+Randomize Timer
+answer = Rnd(0, 100)
+Do
+    Console_WriteLine("Guess a number between 0 and 100:")
+    entry = Trim$(Console_ReadLine)
+    If Len(entry) = 0 Then Exit Do
+    guess = Val(entry)
+    If guess >= 0 And guess <= 100 Then
+        Incr attempts
+        If guess = answer Then
+            Console_WriteLine("Correct! Guesses taken: " & Str$(attempts))
+            Exit Do
+        ElseIf guess < answer Then
+            Console_WriteLine("Too low!")
+        Else
+            Console_WriteLine("Too high!")
+        End If
+    End If
+Loop

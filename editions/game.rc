@@ -1,0 +1,14 @@
+answer=`{read}
+count=0
+while () {
+    echo 'Guess 0 to 100:'
+    n=`{read}
+    if (~ $#n 0) exit
+    count=`{expr $count + 1}
+    if (test $n -eq $answer) {
+        echo 'Correct! Guesses taken:' $count
+        exit
+    }
+    if (test $n -lt $answer) echo 'Too low!'
+    if not echo 'Too high!'
+}

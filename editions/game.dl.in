@@ -1,0 +1,7 @@
+.decl turn(answer:number, guess:number)
+.decl result(hint:symbol)
+turn(@A@, @G@).
+result("Too low!") :- turn(a,g), g < a.
+result("Too high!") :- turn(a,g), g > a.
+result("Correct! Guesses taken: @N@") :- turn(a,g), g = a.
+.output result

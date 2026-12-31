@@ -1,0 +1,15 @@
+import { createInterface } from 'node:readline'
+answer := Math.floor(Math.random() * 101)
+let attempts = 0
+lines := createInterface({ input: process.stdin })
+console.log('Guess a number from 0 to 100')
+for await (line of lines) {
+  guess := Number(line)
+  if (!line.trim() || !Number.isInteger(guess) || guess < 0 || guess > 100) continue
+  attempts++
+  if (guess === answer) {
+    console.log('Correct! Guesses taken: ' + attempts)
+    break
+  }
+  console.log(guess < answer ? 'Too low!' : 'Too high!')
+}

@@ -1,0 +1,9 @@
+using System;
+module Game {
+  Main() : void {
+    def answer = @A@;
+    def guess = @G@;
+    Console.WriteLine(if (guess == answer) "Correct! Guesses taken: @N@"
+                      else if (guess < answer) "Too low!" else "Too high!");
+  }
+}

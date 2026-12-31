@@ -1,0 +1,13 @@
+HOW TO PLAY:
+    PUT floor (101 * random) IN answer
+    PUT 0 IN tries
+    WHILE 1 = 1:
+        WRITE "Guess 0 to 100: "
+        READ n EG 0
+        PUT tries + 1 IN tries
+        SELECT:
+            n < answer: WRITE "Too low!" /
+            n > answer: WRITE "Too high!" /
+            ELSE:
+                WRITE "Correct! Guesses taken: " tries /
+                QUIT

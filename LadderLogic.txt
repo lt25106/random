@@ -1,0 +1,17 @@
+ADD(Tick,1,Tick);
+GRT(Tick,100)MOV(0,Tick);
+XIC(Start)ONS(StartMemory)OTE(NewGame);
+XIC(NewGame)MOV(Tick,Answer);
+XIC(NewGame)MOV(0,Attempts);
+XIC(NewGame)OTU(Correct);
+XIC(NewGame)OTU(TooLow);
+XIC(NewGame)OTU(TooHigh);
+XIC(NewGame)OTL(Playing);
+XIC(Submit)ONS(SubmitMemory)XIC(Playing)XIO(NewGame)GEQ(Guess,0)LEQ(Guess,100)OTE(CheckGuess);
+XIC(CheckGuess)ADD(Attempts,1,Attempts);
+XIC(CheckGuess)OTU(TooLow);
+XIC(CheckGuess)OTU(TooHigh);
+XIC(CheckGuess)LES(Guess,Answer)OTL(TooLow);
+XIC(CheckGuess)GRT(Guess,Answer)OTL(TooHigh);
+XIC(CheckGuess)EQU(Guess,Answer)OTL(Correct);
+XIC(Correct)OTU(Playing);

@@ -1,0 +1,10 @@
+\newcount\guess \guess=@G@
+\newcount\answer \answer=@A@
+\ifnum\guess<\answer
+  \message{Too low!}
+\else\ifnum\guess>\answer
+  \message{Too high!}
+\else
+  \message{Correct! Guesses taken: @N@}
+\fi\fi
+\end

@@ -1,0 +1,9 @@
+guess := @G@;
+target := @A@;
+if guess < target then
+  print("Too low!\n");
+elseif guess > target then
+  print("Too high!\n");
+else
+  print("Correct! Guesses taken: @N@\n");
+end if;

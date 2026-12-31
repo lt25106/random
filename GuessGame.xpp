@@ -1,0 +1,31 @@
+class GuessGame
+{
+    public static void main(Args _args)
+    {
+        Random rng = new Random();
+        int answer = rng.nextInt() mod 101;
+        int attempts = 0;
+        int guess;
+        str hint = "Guess a number between 0 and 100";
+        Dialog dlg;
+        DialogField field;
+
+        while (true)
+        {
+            dlg = new Dialog(hint);
+            field = dlg.addField(extendedTypeStr(Counter), "Guess");
+            if (!dlg.run())
+                break;
+            guess = field.value();
+            if (guess < 0 || guess > 100)
+                continue;
+            attempts++;
+            if (guess == answer)
+            {
+                info(strFmt("Correct! Guesses taken: %1", attempts));
+                break;
+            }
+            hint = guess < answer ? "Too low!" : "Too high!";
+        }
+    }
+}

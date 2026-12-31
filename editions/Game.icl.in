@@ -1,0 +1,10 @@
+module Game
+import StdEnv
+
+hint :: Int Int -> String
+hint n a
+    | n < a = "Too low!"
+    | n > a = "Too high!"
+    = "Correct! Guesses taken: @N@"
+
+Start = hint @G@ @A@

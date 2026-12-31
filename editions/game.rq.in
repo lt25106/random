@@ -1,0 +1,5 @@
+SELECT ?hint WHERE {
+  VALUES (?answer ?guess) { (@A@ @G@) }
+  BIND(IF(?guess = ?answer, "Correct! Guesses taken: @N@",
+       IF(?guess < ?answer, "Too low!", "Too high!")) AS ?hint)
+}

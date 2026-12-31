@@ -1,0 +1,18 @@
+to play
+  let secret random 101
+  let tries 0
+  let hint "Guess 0 to 100"
+  loop [
+    let entry user-input hint
+    if entry = "" [ stop ]
+    let n read-from-string entry
+    if is-number? n [
+      set tries tries + 1
+      if n = secret [
+        user-message (word "Correct! Guesses taken: " tries)
+        stop
+      ]
+      set hint ifelse-value (n < secret) [ "Too low!" ] [ "Too high!" ]
+    ]
+  ]
+end

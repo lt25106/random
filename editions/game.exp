@@ -1,0 +1,21 @@
+set answer [expr {int(rand() * 101)}]
+set tries 0
+while {1} {
+    send_user "Guess 0 to 100: "
+    expect_user {
+        -re {([^\n]*)\n} {
+            set line [string trim $expect_out(1,string)]
+            if {![regexp {^[0-9]{1,3}$} $line]} { continue }
+            scan $line %d n
+            if {$n > 100} { continue }
+            incr tries
+            if {$n == $answer} {
+                send_user "Correct! Guesses taken: $tries\n"
+                break
+            }
+            send_user [expr {$n < $answer ? "Too low!\n" : "Too high!\n"}]
+        }
+        timeout { continue }
+        eof { break }
+    }
+}

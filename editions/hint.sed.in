@@ -1,0 +1,26 @@
+# Compare in unary by cancelling pairs across the colon.
+1 {
+  s/.*/@G@:@A@/
+  s/0/ /g
+  s/1/ x/g
+  s/2/ xx/g
+  s/3/ xxx/g
+  s/4/ xxxx/g
+  s/5/ xxxxx/g
+  s/6/ xxxxxx/g
+  s/7/ xxxxxxx/g
+  s/8/ xxxxxxxx/g
+  s/9/ xxxxxxxxx/g
+  :shift
+  s/x / xxxxxxxxxx/g
+  t shift
+  s/ //g
+  :cancel
+  s/x:x/:/
+  t cancel
+  s/^:$/Correct!/
+  s/^:xx*$/Too low!/
+  s/^xx*:$/Too high!/
+  p
+  q
+}

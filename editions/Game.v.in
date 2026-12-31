@@ -1,0 +1,9 @@
+Require Import Arith String.
+Open Scope string_scope.
+Definition result (answer guess : nat) :=
+  match Nat.compare guess answer with
+  | Lt => "Too low!"
+  | Gt => "Too high!"
+  | Eq => "Correct! Guesses taken: @N@"
+  end.
+Compute result @A@ @G@.

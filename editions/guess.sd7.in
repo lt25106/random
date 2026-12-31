@@ -1,0 +1,15 @@
+$ include "seed7_05.s7i";
+
+const proc: main is func
+  local
+    const integer: guess is @G@;
+    const integer: answer is @A@;
+  begin
+    if guess = answer then
+      writeln("Correct! Guesses taken: @N@");
+    elsif guess < answer then
+      writeln("Too low!");
+    else
+      writeln("Too high!");
+    end if;
+  end func;

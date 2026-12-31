@@ -1,0 +1,9 @@
+var answer = @A@
+var n = @G@
+if n == answer then
+    print "Correct! Guesses taken: @N@"
+else if n < answer then
+    print "Too low!"
+else
+    print "Too high!"
+end

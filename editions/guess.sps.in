@@ -1,0 +1,14 @@
+INPUT PROGRAM.
+COMPUTE target = @A@.
+COMPUTE guess = @G@.
+DO IF guess = target.
+  PRINT /"Correct! Guesses taken: @N@".
+ELSE IF guess < target.
+  PRINT /"Too low!".
+ELSE.
+  PRINT /"Too high!".
+END IF.
+END CASE.
+END FILE.
+END INPUT PROGRAM.
+EXECUTE.

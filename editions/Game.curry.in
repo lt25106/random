@@ -1,0 +1,9 @@
+module Game where
+hint :: Int -> Int -> String
+hint guess answer
+  | guess == answer = "Correct! Guesses taken: @N@"
+  | guess < answer = "Too low!"
+  | otherwise = "Too high!"
+
+main :: IO ()
+main = putStrLn (hint @G@ @A@)

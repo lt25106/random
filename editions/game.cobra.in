@@ -1,0 +1,10 @@
+class Game
+	def main is shared
+		answer = @A@
+		guess = @G@
+		if guess == answer
+			print 'Correct! Guesses taken: @N@'
+		else if guess < answer
+			print 'Too low!'
+		else
+			print 'Too high!'

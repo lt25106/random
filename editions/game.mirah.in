@@ -1,0 +1,9 @@
+target = @A@
+guess = @G@
+if guess == target
+  puts "Correct! Guesses taken: @N@"
+elsif guess < target
+  puts "Too low!"
+else
+  puts "Too high!"
+end

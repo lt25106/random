@@ -1,0 +1,10 @@
+module Main
+
+hint : Nat -> Nat -> String
+hint answer guess = case compare guess answer of
+  LT => "Too low!"
+  GT => "Too high!"
+  EQ => "Correct! Guesses taken: @N@"
+
+main : IO ()
+main = putStrLn (hint @A@ @G@)

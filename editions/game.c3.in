@@ -1,0 +1,9 @@
+module game;
+import std::io;
+
+fn void main() {
+    int target = @A@;
+    int n = @G@;
+    if (n == target) io::printn("Correct! Guesses taken: @N@");
+    else io::printn(n < target ? "Too low!" : "Too high!");
+}

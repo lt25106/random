@@ -1,0 +1,10 @@
+project('guess')
+n = @G@
+answer = @A@
+if n == answer
+  message('Correct! Guesses taken: @N@')
+elif n < answer
+  message('Too low!')
+else
+  message('Too high!')
+endif

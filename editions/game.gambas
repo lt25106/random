@@ -1,0 +1,14 @@
+#!/usr/bin/env gbs3
+Public Sub Main()
+  Dim target, n, count As Integer
+  Randomize
+  target = Int(Rnd * 101)
+  Repeat
+    Print "Guess 0 to 100: ";
+    Input n
+    Inc count
+    If n < target Then Print "Too low!"
+    If n > target Then Print "Too high!"
+  Until n = target
+  Print "Correct! Guesses taken: "; count
+End

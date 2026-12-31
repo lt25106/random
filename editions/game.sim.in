@@ -1,0 +1,9 @@
+begin
+  integer answer, guess;
+  answer := @A@;
+  guess := @G@;
+  if guess = answer then OutText("Correct! Guesses taken: @N@")
+  else if guess < answer then OutText("Too low!")
+  else OutText("Too high!");
+  OutImage
+end
