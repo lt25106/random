@@ -1,22 +1,26 @@
 🏁 🍇
-  🐇 answer: 🔢 = 🐽 rand % 101
-  🐇 guess: 🔢
-  🐇 counter: 🔢 = 1
-
-  ♾ 🍇
-    😀 "Guess the number between 0 and 100 inclusive: " ❗️
-    ➡️ guess ⬅️ ❗️
-
-    ❓ guess < answer 🍇
-      😀 "Too low" ❗️
-    🍉 guess > answer 🍇
-      😀 "Too high" ❗️
-    🍉 🍇
-      😀 "Correct!" ❗️
-      😀 "Guesses taken: \(counter)" ❗️
-      🔚
-    🍉❓
-
-    counter ➕= 1
+  🆕🎰❗️ ➡️ rng
+  🔢 rng 0 100❗️ ➡️ answer
+  0 ➡️ 🖍🆕 attempts
+  👍 ➡️ 🖍🆕 playing
+  🔁 playing 🍇
+    👄 🔤Guess a number between 0 and 100: 🔤❗️
+    🆕🔡▶️👂🏼❗️ ➡️ line
+    ↪️ 🔢 line 10❗️ ➡️ guess 🍇
+      attempts ⬅️➕ 1
+      ↪️ guess ◀️ answer 🍇
+        😀 🔤Too low!🔤❗️
+      🍉 🙅 🍇
+        ↪️ guess ▶️ answer 🍇
+          😀 🔤Too high!🔤❗️
+        🍉 🙅 🍇
+          👄 🔤Correct! Guesses taken: 🔤❗️
+          😀 🔡 attempts 10❗️❗️
+          👎 ➡️ 🖍playing
+        🍉
+      🍉
+    🍉 🙅 🍇
+      👎 ➡️ 🖍playing
+    🍉
   🍉
 🍉

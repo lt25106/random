@@ -1,0 +1,18 @@
+// LabVIEW Formula Node inside a While Loop
+// Inputs: randomValue, guess, submit, previousCount, previousHint
+// Outputs: answer, count, hint, done
+answer = floor(randomValue * 101);
+count = previousCount;
+hint = previousHint;
+done = 0;
+if (submit && guess >= 0 && guess <= 100) {
+    count = previousCount + 1;
+    if (guess < answer) {
+        hint = -1;
+    } else if (guess > answer) {
+        hint = 1;
+    } else {
+        hint = 0;
+        done = 1;
+    }
+}

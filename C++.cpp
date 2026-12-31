@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdlib>
+#include <ctime>
 using namespace std;
 int main() {
   srand(time(nullptr));
@@ -7,8 +8,8 @@ int main() {
   int count = 1;
   while (true) {
     cout << "Guess the number between 0 and 100: ";
-    int guess; 
-    cin >> guess;
+    int guess;
+    if (!(cin >> guess)) break;
     if (guess < answer)
       cout << "Too low\n";
     else if (guess > answer)
