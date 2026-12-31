@@ -1,0 +1,5 @@
+answer =: @A@
+guess =: @G@
+hints =: 'Too low!';'Correct!';'Too high!'
+echo > (1 + * guess - answer) { hints
+exit 0

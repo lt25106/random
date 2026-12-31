@@ -1,0 +1,5 @@
+var target = @A@;
+var guess = @G@;
+if (guess == target) $print("Correct! Guesses taken: @N@");
+else if (guess < target) $print("Too low!");
+else $print("Too high!");

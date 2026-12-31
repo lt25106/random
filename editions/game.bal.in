@@ -1,0 +1,11 @@
+import ballerina/io;
+
+public function main() {
+    int guess = @G@;
+    int target = @A@;
+    if guess == target {
+        io:println("Correct! Guesses taken: @N@");
+    } else {
+        io:println(guess < target ? "Too low!" : "Too high!");
+    }
+}

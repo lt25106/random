@@ -1,0 +1,4 @@
+.hint(@n, @answer) when (@n < @answer) { content: "Too low!"; }
+.hint(@n, @answer) when (@n > @answer) { content: "Too high!"; }
+.hint(@n, @answer) when (@n = @answer) { content: "Correct! Guesses taken: @N@"; }
+.result::after { .hint(@G@, @A@); }

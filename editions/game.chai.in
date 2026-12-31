@@ -1,0 +1,9 @@
+var answer = @A@;
+var guess = @G@;
+if (guess == answer) {
+  print("Correct! Guesses taken: @N@");
+} else if (guess < answer) {
+  print("Too low!");
+} else {
+  print("Too high!");
+}

@@ -1,0 +1,8 @@
+(
+var answer = @A@, guess = @G@;
+case
+    { guess == answer } { "Correct! Guesses taken: @N@".postln }
+    { guess < answer } { "Too low!".postln }
+    { true } { "Too high!".postln };
+0.exit;
+)

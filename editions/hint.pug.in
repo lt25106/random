@@ -1,0 +1,8 @@
+- const n = @G@
+- const target = @A@
+if n === target
+  p Correct! Guesses taken: @N@
+else if n < target
+  p Too low!
+else
+  p Too high!

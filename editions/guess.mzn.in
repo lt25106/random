@@ -1,0 +1,6 @@
+int: target = @A@;
+int: guess = @G@;
+solve satisfy;
+output [if guess < target then "Too low!"
+        elseif guess > target then "Too high!"
+        else "Correct! Guesses taken: @N@" endif];

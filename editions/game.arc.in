@@ -1,0 +1,5 @@
+(let answer @A@
+  (let guess @G@
+    (prn (if (< guess answer) "Too low!"
+             (> guess answer) "Too high!"
+             "Correct! Guesses taken: @N@"))))

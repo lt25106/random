@@ -1,0 +1,9 @@
+def main():
+    var answer = @A@
+    var guess = @G@
+    if guess < answer:
+        print("Too low!")
+    elif guess > answer:
+        print("Too high!")
+    else:
+        print("Correct! Guesses taken: @N@")

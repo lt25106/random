@@ -1,0 +1,11 @@
+fn main {
+  let target = @A@
+  let guess = @G@
+  if guess == target {
+    println("Correct! Guesses taken: @N@")
+  } else if guess < target {
+    println("Too low!")
+  } else {
+    println("Too high!")
+  }
+}

@@ -1,0 +1,11 @@
+actor Main
+  new create(env: Env) =>
+    let answer: U32 = @A@
+    let guess: U32 = @G@
+    if guess == answer then
+      env.out.print("Correct! Guesses taken: @N@")
+    elseif guess < answer then
+      env.out.print("Too low!")
+    else
+      env.out.print("Too high!")
+    end

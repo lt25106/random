@@ -4,3 +4,4 @@
 *.csh text eol=lf
 *.zsh text eol=lf
 *.escript text eol=lf
+editions/** text eol=lf

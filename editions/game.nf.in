@@ -1,0 +1,9 @@
+workflow {
+    def guess = @G@
+    def answer = @A@
+    if (guess == answer) {
+        println 'Correct! Guesses taken: @N@'
+    } else {
+        println guess < answer ? 'Too low!' : 'Too high!'
+    }
+}

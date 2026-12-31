@@ -1,0 +1,4 @@
+local n = @G@;
+local target = @A@;
+if (n == target) print("Correct! Guesses taken: @N@\n");
+else print(n < target ? "Too low!\n" : "Too high!\n");

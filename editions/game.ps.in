@@ -1,0 +1,6 @@
+/guess @G@ def
+/answer @A@ def
+guess answer eq
+  { (Correct! Guesses taken: @N@) = }
+  { guess answer lt { (Too low!) } { (Too high!) } ifelse = }
+ifelse

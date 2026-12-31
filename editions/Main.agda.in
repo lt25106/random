@@ -1,0 +1,19 @@
+module Main where
+
+open import Agda.Builtin.Nat
+open import Agda.Builtin.String
+open import Agda.Builtin.Unit
+open import Agda.Builtin.IO
+
+postulate putStrLn : String → IO ⊤
+{-# FOREIGN GHC import qualified Data.Text.IO #-}
+{-# COMPILE GHC putStrLn = Data.Text.IO.putStrLn #-}
+
+hint : Nat → Nat → String
+hint zero zero = "Correct! Guesses taken: @N@"
+hint zero (suc n) = "Too low!"
+hint (suc n) zero = "Too high!"
+hint (suc n) (suc m) = hint n m
+
+main : IO ⊤
+main = putStrLn (hint @G@ @A@)

@@ -1,0 +1,6 @@
+let guess = @G@
+let answer = @A@
+let less = \(x : Natural) -> \(y : Natural) -> Natural/isZero (Natural/subtract x y) == False
+in  if less guess answer then "Too low!"
+    else if less answer guess then "Too high!"
+    else "Correct! Guesses taken: @N@"

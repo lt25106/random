@@ -1,0 +1,12 @@
+(def target (math/rng-int (math/rng (os/time)) 101))
+(var tries 0)
+(while true
+  (def line (getline "Guess 0 to 100: "))
+  (unless line (break))
+  (def n (scan-number (string/trim line)))
+  (when (and n (<= 0 n 100))
+    (++ tries)
+    (when (= n target)
+      (print "Correct! Guesses taken: " tries)
+      (break))
+    (print (if (< n target) "Too low!" "Too high!"))))

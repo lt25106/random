@@ -1,0 +1,8 @@
+module game
+fun hint(guess : int, answer : int) : string
+  if guess < answer then "Too low!"
+  elif guess > answer then "Too high!"
+  else "Correct! Guesses taken: @N@"
+
+fun main()
+  println(hint(@G@, @A@))

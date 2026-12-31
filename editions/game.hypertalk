@@ -1,0 +1,19 @@
+on mouseUp
+  put random(101) - 1 into secret
+  put 0 into countGuesses
+  put "Guess 0 to 100" into hint
+  repeat
+    ask hint
+    if it is empty then exit mouseUp
+    put it into n
+    if n is a number then
+      add 1 to countGuesses
+      if n = secret then
+        answer "Correct! Guesses taken:" && countGuesses
+        exit mouseUp
+      end if
+      if n < secret then put "Too low!" into hint
+      if n > secret then put "Too high!" into hint
+    end if
+  end repeat
+end mouseUp

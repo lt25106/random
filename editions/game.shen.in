@@ -1,0 +1,6 @@
+(define hint
+  Guess Answer -> "Too low!" where (< Guess Answer)
+  Guess Answer -> "Too high!" where (> Guess Answer)
+  _ _ -> "Correct! Guesses taken: @N@")
+
+(output "~A~%" (hint @G@ @A@))

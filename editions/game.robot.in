@@ -1,0 +1,9 @@
+*** Test Cases ***
+Check guess
+    IF    @G@ < @A@
+        Log To Console    Too low!
+    ELSE IF    @G@ > @A@
+        Log To Console    Too high!
+    ELSE
+        Log To Console    Correct! Guesses taken: @N@
+    END

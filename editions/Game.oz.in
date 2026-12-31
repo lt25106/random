@@ -1,0 +1,11 @@
+functor
+import System Application
+define
+   Answer = @A@
+   Guess = @G@
+in
+   if Guess == Answer then {System.showInfo "Correct! Guesses taken: @N@"}
+   elseif Guess < Answer then {System.showInfo "Too low!"}
+   else {System.showInfo "Too high!"} end
+   {Application.exit 0}
+end

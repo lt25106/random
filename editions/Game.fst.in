@@ -1,0 +1,6 @@
+module Game
+let hint (guess:nat) (answer:nat) : string =
+  if guess < answer then "Too low!"
+  else if guess > answer then "Too high!"
+  else "Correct! Guesses taken: @N@"
+#eval (hint @G@ @A@)

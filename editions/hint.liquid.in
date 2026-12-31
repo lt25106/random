@@ -1,0 +1,9 @@
+{% assign target = @A@ %}
+{% assign guess = @G@ %}
+{% if guess < target %}
+  Too low!
+{% elsif guess > target %}
+  Too high!
+{% else %}
+  Correct! Guesses taken: @N@
+{% endif %}

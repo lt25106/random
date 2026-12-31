@@ -1,0 +1,8 @@
+answer = @A@
+guess = @G@
+if guess == answer:
+    print "Correct! Guesses taken: @N@"
+elif guess < answer:
+    print "Too low!"
+else:
+    print "Too high!"

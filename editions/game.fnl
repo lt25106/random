@@ -1,0 +1,11 @@
+(math.randomseed (os.time))
+(local answer (math.random 0 100))
+(var attempts 0)
+(print "Guess 0 to 100")
+(each [line (io.lines)]
+  (local n (tonumber line))
+  (when (and n (<= 0 n 100) (= n (math.floor n)))
+    (set attempts (+ attempts 1))
+    (if (= n answer)
+        (do (print "Correct! Guesses taken:" attempts) (os.exit 0))
+        (print (if (< n answer) "Too low!" "Too high!")))))

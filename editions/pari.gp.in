@@ -1,0 +1,6 @@
+hint(n, answer) = {
+  if(n == answer, return("Correct! Guesses taken: @N@"));
+  if(n < answer, "Too low!", "Too high!")
+}
+print(hint(@G@, @A@))
+quit

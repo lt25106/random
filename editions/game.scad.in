@@ -1,0 +1,5 @@
+guess = @G@;
+answer = @A@;
+hint = guess < answer ? "Too low!" :
+       guess > answer ? "Too high!" : "Correct! Guesses taken: @N@";
+echo(hint);

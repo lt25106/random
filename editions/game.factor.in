@@ -1,0 +1,6 @@
+USING: io kernel math math.order ;
+IN: guess-game
+: check ( guess answer -- message )
+    2dup = [ 2drop "Correct! Guesses taken: @N@" ]
+    [ < [ "Too low!" ] [ "Too high!" ] if ] if ;
+@G@ @A@ check print

@@ -1,0 +1,10 @@
+fun hint(guess, answer):
+  if guess == answer:
+    "Correct! Guesses taken: @N@"
+  else if guess < answer:
+    "Too low!"
+  else:
+    "Too high!"
+  end
+end
+print(hint(@G@, @A@))

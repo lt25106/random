@@ -1,0 +1,5 @@
+locals {
+  answer = @A@
+  guess = @G@
+  hint = local.guess == local.answer ? "Correct! Guesses taken: @N@" : (local.guess < local.answer ? "Too low!" : "Too high!")
+}

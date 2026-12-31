@@ -1,0 +1,14 @@
+#version 3.7;
+global_settings { assumed_gamma 1.0 }
+#declare Secret = @A@;
+#declare Guess = @G@;
+#if (Guess = Secret)
+  #debug "Correct! Guesses taken: @N@\n"
+#else
+  #if (Guess < Secret)
+    #debug "Too low!\n"
+  #else
+    #debug "Too high!\n"
+  #end
+#end
+background { color rgb 0 }

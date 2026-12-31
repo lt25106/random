@@ -1,0 +1,5 @@
+answer ← @A@
+guess ← @G@
+hints ← 'Too low!' 'Correct!' 'Too high!'
+⎕ ← ⊃(2+×guess-answer)⌷hints
+)OFF

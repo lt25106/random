@@ -1,0 +1,4 @@
+(set-logic ALL)
+(define-fun answer () Int @A@)
+(define-fun guess () Int @G@)
+(simplify (ite (< guess answer) "Too low!" (ite (> guess answer) "Too high!" "Correct!")))

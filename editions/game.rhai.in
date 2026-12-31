@@ -1,0 +1,9 @@
+let target = @A@;
+let n = @G@;
+if n == target {
+    print("Correct! Guesses taken: @N@");
+} else if n < target {
+    print("Too low!");
+} else {
+    print("Too high!");
+}

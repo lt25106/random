@@ -1,0 +1,6 @@
+#!/usr/bin/env lfescript
+(defun main (_)
+  (let ((guess @G@) (answer @A@))
+    (cond ((< guess answer) (io:format "Too low!~n"))
+          ((> guess answer) (io:format "Too high!~n"))
+          ('true (io:format "Correct! Guesses taken: @N@~n")))))

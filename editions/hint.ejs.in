@@ -1,0 +1,8 @@
+<% const guess = @G@, target = @A@; %>
+<% if (guess === target) { %>
+  Correct! Guesses taken: @N@
+<% } else if (guess < target) { %>
+  Too low!
+<% } else { %>
+  Too high!
+<% } %>

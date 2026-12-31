@@ -1,0 +1,7 @@
+var target = @A@
+var n = @G@
+if (n == target) {
+  System.print("Correct! Guesses taken: @N@")
+} else {
+  System.print(n < target ? "Too low!" : "Too high!")
+}

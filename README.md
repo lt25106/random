@@ -1,8 +1,15 @@
-# Random number guessing games
+# Guess the number in 300 languages and dialects
 
 Pick a language, guess a number in the range shown, and use the high or low hints to narrow it down. For a quick start, run `python Python.py` or try [Brainfuck](#five-esoteric-languages) with Python 3.
 
-The [top 50](#top-50) are ranked. [Places 51–100](#places-51100) are alphabetical. [Five esoteric languages](#five-esoteric-languages) and [more languages](#more-languages) follow.
+| Collection | What you’ll find |
+| --- | --- |
+| [TIOBE 1–50](#top-50) | The first 50 in rank order |
+| [TIOBE 51–100](#places-51100) | The second 50 in alphabetical order |
+| [200 more languages and dialects](editions/README.md) | A curated extension sorted by PLDB rank, with run instructions and test status |
+| [Five esoteric games](#five-esoteric-languages) | Brainfuck, Befunge-93, Emojicode, LOLCODE and Whitespace, counted separately |
+
+TIOBE’s public list stops at 100. The other 200 entries use [PLDB](https://pldb.io/pages/the-rankings-algorithm.html) for ordering. The extension includes language variants and specialized systems. For 89 of these games, a shared [Python launcher](editions/play.py) manages the console and calls the target language for each guess.
 
 ## Top 50
 
@@ -235,12 +242,3 @@ Compile in Remix and deploy GuessingGame in the local Remix VM. Call `guess` wit
 iverilog -g2012 -o game SystemVerilog.sv
 vvp game +seed=$(date +%s)
 ```
-
-## More languages
-
-| Language | Command |
-| --- | --- |
-| AWK | `awk -f AWK.awk` |
-| Lean | `lean --run Lean.lean` |
-| LLVM IR | `clang "LLVM IR.ll" --target=x86_64-w64-windows-gnu -o game.exe && ./game.exe` |
-| Nim | `nim c -r Nim.nim` |

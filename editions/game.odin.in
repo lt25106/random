@@ -1,0 +1,13 @@
+package main
+import "core:fmt"
+main :: proc() {
+    answer := @A@
+    guess := @G@
+    if guess == answer {
+        fmt.println("Correct! Guesses taken: @N@")
+    } else if guess < answer {
+        fmt.println("Too low!")
+    } else {
+        fmt.println("Too high!")
+    }
+}

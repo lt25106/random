@@ -1,0 +1,9 @@
+param answer := @A@;
+param guess := @G@;
+if guess < answer then {
+    printf "Too low!\n";
+} else if guess > answer then {
+    printf "Too high!\n";
+} else {
+    printf "Correct! Guesses taken: @N@\n";
+}

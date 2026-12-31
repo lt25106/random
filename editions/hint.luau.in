@@ -1,0 +1,8 @@
+--!strict
+local function check(answer: number, guess: number, attempt: number): string
+    if guess == answer then
+        return `Correct! Guesses taken: {attempt}`
+    end
+    return if guess < answer then "Too low!" else "Too high!"
+end
+print(check(@A@, @G@, @N@))

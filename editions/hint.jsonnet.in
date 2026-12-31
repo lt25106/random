@@ -1,0 +1,5 @@
+local answer = @A@;
+local guess = @G@;
+if guess < answer then 'Too low!'
+else if guess > answer then 'Too high!'
+else 'Correct! Guesses taken: @N@'

@@ -1,0 +1,15 @@
+a = read()
+c = 0
+while (1) {
+    print "Guess 0 to 100: "
+    n = read()
+    if (n < 0 || n > 100) continue
+    c += 1
+    if (n == a) {
+        print "Correct! Guesses taken: ", c, "\n"
+        break
+    }
+    if (n < a) print "Too low!\n"
+    if (n > a) print "Too high!\n"
+}
+quit

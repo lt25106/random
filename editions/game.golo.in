@@ -1,0 +1,13 @@
+module Guess
+
+function main = |args| {
+  let guess = @G@
+  let target = @A@
+  if guess == target {
+    println("Correct! Guesses taken: @N@")
+  } else if guess < target {
+    println("Too low!")
+  } else {
+    println("Too high!")
+  }
+}

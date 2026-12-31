@@ -1,0 +1,864 @@
+{
+  "jinja": {
+    "file": "hint.jinja.in",
+    "cmd": [
+      "python3",
+      "{root}/render.py",
+      "jinja",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "liquid": {
+    "file": "hint.liquid.in",
+    "cmd": [
+      "node",
+      "{root}/render.cjs",
+      "liquid",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "twig": {
+    "file": "hint.twig.in",
+    "cmd": [
+      "node",
+      "{root}/render.cjs",
+      "twig",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "pug": {
+    "file": "hint.pug.in",
+    "cmd": [
+      "node",
+      "{root}/render.cjs",
+      "pug",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "sass": {
+    "file": "hint.scss.in",
+    "cmd": [
+      "node",
+      "{root}/render.cjs",
+      "sass",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "less": {
+    "file": "hint.less.in",
+    "cmd": [
+      "node",
+      "{root}/render.cjs",
+      "less",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "jsonnet": {
+    "file": "hint.jsonnet.in",
+    "cmd": [
+      "jsonnet",
+      "-S",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "nix": {
+    "file": "hint.nix.in",
+    "cmd": [
+      "nix-instantiate",
+      "--eval",
+      "--strict",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "dhall": {
+    "file": "hint.dhall.in",
+    "cmd": [
+      "dhall"
+    ],
+    "mode": "text"
+  },
+  "cuelang": {
+    "file": "hint.cue.in",
+    "cmd": [
+      "cue",
+      "export",
+      "{file}",
+      "-e",
+      "hint"
+    ],
+    "mode": "text"
+  },
+  "pkl": {
+    "file": "hint.pkl.in",
+    "cmd": [
+      "pkl",
+      "eval",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "hcl": {
+    "file": "main.tf.in",
+    "cmd": [
+      "terraform",
+      "console"
+    ],
+    "mode": "text",
+    "stdin": "local.hint\n"
+  },
+  "minizinc": {
+    "file": "guess.mzn.in",
+    "cmd": [
+      "minizinc",
+      "--solver",
+      "gecode",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "smt": {
+    "file": "game.smt2.in",
+    "cmd": [
+      "z3",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "sparql": {
+    "file": "game.rq.in",
+    "cmd": [
+      "arq",
+      "--query",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "openscad": {
+    "file": "game.scad.in",
+    "cmd": [
+      "openscad",
+      "-o",
+      "game.echo",
+      "{file}"
+    ],
+    "mode": "text",
+    "result": "game.echo"
+  },
+  "puppet": {
+    "file": "game.pp.in",
+    "cmd": [
+      "puppet",
+      "apply",
+      "--noop",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "starlark": {
+    "file": "game.star.in",
+    "cmd": [
+      "starlark",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "gnuplot": {
+    "file": "game.gp.in",
+    "cmd": [
+      "gnuplot",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "meson": {
+    "file": "meson.build.in",
+    "cmd": [
+      "meson",
+      "setup",
+      "build"
+    ],
+    "mode": "text"
+  },
+  "robotframework": {
+    "file": "game.robot.in",
+    "cmd": [
+      "robot",
+      "--output",
+      "NONE",
+      "--report",
+      "NONE",
+      "--log",
+      "NONE",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "postscript": {
+    "file": "game.ps.in",
+    "cmd": [
+      "gs",
+      "-q",
+      "-dNODISPLAY",
+      "-dBATCH",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "tex": {
+    "file": "plain.tex.in",
+    "cmd": [
+      "tex",
+      "-interaction=nonstopmode",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "latex": {
+    "file": "latex.tex.in",
+    "cmd": [
+      "pdflatex",
+      "-interaction=nonstopmode",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "datalog": {
+    "file": "game.dl.in",
+    "cmd": [
+      "souffle",
+      "-D",
+      "-",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "coq": {
+    "file": "Game.v.in",
+    "cmd": [
+      "coqc",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "rhai": {
+    "file": "game.rhai.in",
+    "cmd": [
+      "rhai-run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "chaiscript": {
+    "file": "game.chai.in",
+    "cmd": [
+      "chai",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "squirrel": {
+    "file": "game.nut.in",
+    "cmd": [
+      "squirrel",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "wren": {
+    "file": "game.wren.in",
+    "cmd": [
+      "wren",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "spss": {
+    "file": "guess.sps.in",
+    "cmd": [
+      "pspp",
+      "-O",
+      "format=txt",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "apl": {
+    "file": "guess.apl.in",
+    "cmd": [
+      "apl",
+      "--script",
+      "-f",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "j": {
+    "file": "game.ijs.in",
+    "cmd": [
+      "ijconsole",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "idris": {
+    "file": "Main.idr.in",
+    "cmd": [
+      "idris2",
+      "--exec",
+      "main",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "mojo": {
+    "file": "game.mojo.in",
+    "cmd": [
+      "mojo",
+      "run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "sed": {
+    "file": "hint.sed.in",
+    "cmd": [
+      "sed",
+      "-n",
+      "-f",
+      "{file}",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "koka": {
+    "file": "game.kk.in",
+    "cmd": [
+      "koka",
+      "-e",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "factor": {
+    "file": "game.factor.in",
+    "cmd": [
+      "factor-vm",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "ballerina": {
+    "file": "game.bal.in",
+    "cmd": [
+      "bal",
+      "run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "dafny": {
+    "file": "game.dfy.in",
+    "cmd": [
+      "dafny",
+      "run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "imba": {
+    "file": "game.imba.in",
+    "cmd": [
+      "imba",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "nextflow": {
+    "file": "game.nf.in",
+    "cmd": [
+      "nextflow",
+      "run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "ampl": {
+    "file": "guess.run.in",
+    "cmd": [
+      "ampl",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "pov-ray-sdl": {
+    "file": "game.pov.in",
+    "cmd": [
+      "povray",
+      "+W1",
+      "+H1",
+      "-D",
+      "-F",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "seed7": {
+    "file": "guess.sd7.in",
+    "cmd": [
+      "s7",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "golo": {
+    "file": "game.golo.in",
+    "cmd": [
+      "golo",
+      "golo",
+      "--files",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "bqn": {
+    "file": "game.bqn.in",
+    "cmd": [
+      "bqn",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "fantom": {
+    "file": "game.fan.in",
+    "cmd": [
+      "fan",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "boo": {
+    "file": "game.boo.in",
+    "cmd": [
+      "booi",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "mirah": {
+    "file": "game.mirah.in",
+    "cmd": [
+      "mirah",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "arturo": {
+    "file": "game.art.in",
+    "cmd": [
+      "arturo",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "supercollider": {
+    "file": "game.scd.in",
+    "cmd": [
+      "sclang",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "nit": {
+    "file": "game.nit.in",
+    "cmd": [
+      "nit",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "gosu": {
+    "file": "game.gsp.in",
+    "cmd": [
+      "gosu",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "algol": {
+    "file": "game.a68.in",
+    "cmd": [
+      "a68g",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "snobol": {
+    "file": "game.sno.in",
+    "cmd": [
+      "snobol4",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "lfe": {
+    "file": "game.lfe.in",
+    "cmd": [
+      "lfescript",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "arc": {
+    "file": "game.arc.in",
+    "cmd": [
+      "arc",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "shen": {
+    "file": "game.shen.in",
+    "cmd": [
+      "shen",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "modelica": {
+    "file": "game.mos.in",
+    "cmd": [
+      "omc",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "curry": {
+    "file": "Game.curry.in",
+    "cmd": [
+      "pakcs",
+      ":load",
+      "{file}",
+      ":eval",
+      "main",
+      ":quit"
+    ],
+    "mode": "text"
+  },
+  "unison": {
+    "file": "game.u.in",
+    "cmd": [
+      "ucm",
+      "run.file",
+      "{file}",
+      "main"
+    ],
+    "mode": "text"
+  },
+  "fstar": {
+    "file": "Game.fst.in",
+    "cmd": [
+      "fstar.exe",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "whiley": {
+    "file": "game.whiley.in",
+    "cmd": [
+      "wy",
+      "run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "pari-gp": {
+    "file": "pari.gp.in",
+    "cmd": [
+      "gp",
+      "-qf",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "neko": {
+    "file": "game.neko.in",
+    "cmd": [
+      "nekoc",
+      "{file}"
+    ],
+    "mode": "text",
+    "run": [
+      "neko",
+      "game.n"
+    ]
+  },
+  "futhark": {
+    "file": "game.fut.in",
+    "cmd": [
+      "futhark",
+      "run",
+      "{file}"
+    ],
+    "mode": "code",
+    "stdin": ""
+  },
+  "uiua": {
+    "file": "game.ua.in",
+    "cmd": [
+      "uiua",
+      "run",
+      "{file}"
+    ],
+    "mode": "code"
+  },
+  "moonbit": {
+    "file": "game.mbt.in",
+    "cmd": [
+      "moon",
+      "run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "assemblyscript": {
+    "file": "hint.ts.in",
+    "cmd": [
+      "asc",
+      "{file}",
+      "--outFile",
+      "game.wasm"
+    ],
+    "mode": "code",
+    "run": [
+      "node",
+      "{root}/wasm.cjs"
+    ]
+  },
+  "odin": {
+    "file": "game.odin.in",
+    "cmd": [
+      "odin",
+      "run",
+      "{file}",
+      "-file"
+    ],
+    "mode": "text"
+  },
+  "c3": {
+    "file": "game.c3.in",
+    "cmd": [
+      "c3c",
+      "compile-run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "pony": {
+    "file": "main.pony.in",
+    "cmd": [
+      "ponyc",
+      "-b",
+      "guess"
+    ],
+    "mode": "text",
+    "run": [
+      "./guess"
+    ]
+  },
+  "mercury": {
+    "file": "game.m.in",
+    "cmd": [
+      "mmc",
+      "--make",
+      "game"
+    ],
+    "mode": "text",
+    "run": [
+      "./game"
+    ]
+  },
+  "clean": {
+    "file": "Game.icl.in",
+    "cmd": [
+      "clm",
+      "Game",
+      "-o",
+      "guess"
+    ],
+    "mode": "text",
+    "run": [
+      "./guess"
+    ]
+  },
+  "nemerle": {
+    "file": "Game.n.in",
+    "cmd": [
+      "ncc",
+      "-out:game.exe",
+      "{file}"
+    ],
+    "mode": "text",
+    "run": [
+      "mono",
+      "game.exe"
+    ]
+  },
+  "simula": {
+    "file": "game.sim.in",
+    "cmd": [
+      "cim",
+      "{file}"
+    ],
+    "mode": "text",
+    "run": [
+      "./game"
+    ]
+  },
+  "x10": {
+    "file": "Game.x10.in",
+    "cmd": [
+      "x10c",
+      "{file}"
+    ],
+    "mode": "text",
+    "run": [
+      "x10",
+      "Game"
+    ]
+  },
+  "oz": {
+    "file": "Game.oz.in",
+    "cmd": [
+      "ozc",
+      "-x",
+      "{file}",
+      "-o",
+      "guess"
+    ],
+    "mode": "text",
+    "run": [
+      "./guess"
+    ]
+  },
+  "ats": {
+    "file": "game.dats.in",
+    "cmd": [
+      "patscc",
+      "-o",
+      "guess",
+      "{file}"
+    ],
+    "mode": "text",
+    "run": [
+      "./guess"
+    ]
+  },
+  "agda": {
+    "file": "Main.agda.in",
+    "cmd": [
+      "agda",
+      "--compile",
+      "{file}"
+    ],
+    "mode": "text",
+    "run": [
+      "./Main"
+    ]
+  },
+  "pyret": {
+    "file": "game.arr.in",
+    "cmd": [
+      "pyret",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "cobra": {
+    "file": "game.cobra.in",
+    "cmd": [
+      "cobra",
+      "-run",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "cuda": {
+    "file": "game.cu.in",
+    "cmd": [
+      "nvcc",
+      "{file}",
+      "-o",
+      "guess"
+    ],
+    "mode": "text",
+    "run": [
+      "./guess"
+    ]
+  },
+  "objective-cpp": {
+    "file": "game.mm.in",
+    "cmd": [
+      "clang++",
+      "-framework",
+      "Foundation",
+      "{file}",
+      "-o",
+      "guess"
+    ],
+    "mode": "text",
+    "run": [
+      "./guess"
+    ]
+  },
+  "stylus": {
+    "file": "hint.styl.in",
+    "cmd": [
+      "node",
+      "{root}/render.cjs",
+      "stylus",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "ejs": {
+    "file": "hint.ejs.in",
+    "cmd": [
+      "node",
+      "{root}/render.cjs",
+      "ejs",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "luau": {
+    "file": "hint.luau.in",
+    "cmd": [
+      "luau",
+      "{file}"
+    ],
+    "mode": "text"
+  },
+  "verilog": {
+    "file": "guess.v.in",
+    "cmd": [
+      "iverilog",
+      "-g2005",
+      "-o",
+      "round.vvp",
+      "{file}"
+    ],
+    "mode": "text",
+    "run": [
+      "vvp",
+      "round.vvp"
+    ]
+  }
+}
